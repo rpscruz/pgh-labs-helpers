@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PGH Labs Guides and Helpers</title>
+    <style>
+        /* Design Tokens */
+        :root {
+            --bg-page: #ffffff;
+            --bg-subtle: #f8fafc;
+            --border-subtle: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --red-700: #b91c1c;
+            --red-ring: rgba(239, 68, 68, 0.22);
+
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --blue-700: #1d4ed8;
+            --blue-ring: rgba(59, 130, 246, 0.22);
+
+            --violet-500: #8b5cf6;
+            --violet-600: #7c3aed;
+            --violet-700: #6d28d9;
+            --violet-200: #ddd6fe;
+            --violet-ring: rgba(139, 92, 246, 0.22);
+
+            --emerald-500: #10b981;
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --emerald-200: #a7f3d0;
+            --emerald-ring: rgba(16, 185, 129, 0.22);
+
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-pill: 9999px;
+
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: #1e293b;
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            padding: 20px 16px;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.4;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1024px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .page-header h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+
+        .page-header p {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* Top Pill Bar */
+        .pill-bar {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 8px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+        }
+
+        .pill-bar-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-right: 4px;
+        }
+
+        .top-pill {
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+        }
+
+        .top-pill:active {
+            transform: scale(0.98);
+        }
+
+        .pill-red {
+            background-color: var(--red-500);
+        }
+        .pill-red:hover {
+            background-color: var(--red-600);
+        }
+        .pill-red.active {
+            box-shadow: 0 0 0 3px var(--red-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        .pill-blue {
+            background-color: var(--blue-500);
+        }
+        .pill-blue:hover {
+            background-color: var(--blue-600);
+        }
+        .pill-blue.active {
+            box-shadow: 0 0 0 3px var(--blue-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        .pill-violet {
+            background-color: var(--violet-500);
+        }
+        .pill-violet:hover {
+            background-color: var(--violet-600);
+        }
+        .pill-violet.active {
+            box-shadow: 0 0 0 3px var(--violet-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        .pill-emerald {
+            background-color: var(--emerald-500);
+        }
+        .pill-emerald:hover {
+            background-color: var(--emerald-600);
+        }
+        .pill-emerald.active {
+            box-shadow: 0 0 0 3px var(--emerald-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Compact 4-Column Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .gallery-card {
+            background-color: #ffffff;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-subtle);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            cursor: pointer;
+            padding: 0;
+            font-family: inherit;
+            transition: box-shadow 0.15s ease, transform 0.12s ease;
+        }
+
+        .gallery-card:hover {
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        }
+
+        .gallery-card:active {
+            transform: scale(0.99);
+        }
+
+        .card-red {
+            border-color: var(--red-500);
+        }
+        .card-red.active {
+            box-shadow: 0 0 0 4px var(--red-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-blue {
+            border-color: var(--blue-500);
+        }
+        .card-blue.active {
+            box-shadow: 0 0 0 4px var(--blue-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-violet {
+            border-color: var(--violet-500);
+        }
+        .card-violet.active {
+            box-shadow: 0 0 0 4px var(--violet-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-emerald {
+            border-color: var(--emerald-500);
+        }
+        .card-emerald.active {
+            box-shadow: 0 0 0 4px var(--emerald-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-banner {
+            color: #ffffff;
+            padding: 6px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            width: 100%;
+        }
+
+        .banner-red { background-color: var(--red-500); }
+        .banner-blue { background-color: var(--blue-500); }
+        .banner-violet { background-color: var(--violet-500); }
+        .banner-emerald { background-color: var(--emerald-500); }
+
+        .card-body {
+            padding: 10px 12px 9px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            width: 100%;
+        }
+
+        /* Minimal Schematic Previews */
+        .schematic-form {
+            width: 100%;
+            max-width: 110px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .schem-bar {
+            height: 6px;
+            border-radius: 3px;
+            background-color: #e2e8f0;
+            width: 100%;
+        }
+        .schem-bar.short {
+            width: 78%;
+        }
+        .schem-btn-red {
+            height: 11px;
+            width: 60px;
+            border-radius: 3px;
+            background-color: var(--red-500);
+            margin-top: 2px;
+        }
+        .schem-btn-blue {
+            height: 11px;
+            width: 60px;
+            border-radius: 3px;
+            background-color: var(--blue-500);
+            margin-top: 2px;
+        }
+
+        .schematic-doc {
+            width: 100%;
+            max-width: 110px;
+            background-color: #f1f5f9;
+            border-radius: 6px;
+            padding: 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+        }
+        .schem-bar.violet {
+            background-color: var(--violet-200);
+        }
+        .schem-bar.blue {
+            background-color: #bfdbfe;
+        }
+
+        .schematic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            width: 58px;
+        }
+        .schem-tile {
+            height: 12px;
+            border-radius: 2px;
+            background-color: #e2e8f0;
+        }
+        .schem-tile.violet {
+            background-color: var(--violet-200);
+        }
+        .schem-tile.emerald {
+            background-color: var(--emerald-200);
+        }
+
+        .card-slug {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .card-credit {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Live Preview Container */
+        .preview-panel {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-toolbar {
+            padding: 10px 16px;
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .preview-info {
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 200px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-pill);
+            flex-shrink: 0;
+            background-color: var(--red-500);
+        }
+        .status-dot.red { background-color: var(--red-500); }
+        .status-dot.blue { background-color: var(--blue-500); }
+        .status-dot.violet { background-color: var(--violet-500); }
+        .status-dot.emerald { background-color: var(--emerald-500); }
+
+        .preview-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+
+        .preview-url {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preview-credit {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background-color: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .preview-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-secondary {
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid var(--border-strong);
+            background-color: #ffffff;
+            color: #334155;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+        }
+
+        .btn-primary {
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: var(--red-600);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-primary.red { background-color: var(--red-600); }
+        .btn-primary.red:hover { background-color: var(--red-700); }
+
+        .btn-primary.blue { background-color: var(--blue-600); }
+        .btn-primary.blue:hover { background-color: var(--blue-700); }
+
+        .btn-primary.violet { background-color: var(--violet-600); }
+        .btn-primary.violet:hover { background-color: var(--violet-700); }
+
+        .btn-primary.emerald { background-color: var(--emerald-600); }
+        .btn-primary.emerald:hover { background-color: var(--emerald-700); }
+
+        .preview-frame {
+            width: 100%;
+            height: 62vh;
+            min-height: 440px;
+            border: none;
+            background-color: #ffffff;
+            display: block;
+        }
+
+        .fallback-bar {
+            padding: 8px 16px;
+            background-color: var(--bg-subtle);
+            border-top: 1px solid var(--border-subtle);
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .fallback-bar a {
+            color: var(--blue-600);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .fallback-bar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--text-primary);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: var(--radius-pill);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 520px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .pill-bar {
+                justify-content: center;
+            }
+            .preview-url {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- 1. Centered Title & Dot-Separated Subtitle -->
+        <header class="page-header">
+            <h1>PGH Labs Guides and Helpers</h1>
+            <p>RIV Form &middot; Surg Path &middot; Labs Guide &middot; Labs AI Assistant</p>
+        </header>
+
+        <!-- 2. Compact Rounded Pill Bar -->
+        <nav aria-label="Quick Select Bar" class="pill-bar">
+            <span class="pill-bar-label">Pages</span>
+            <a href="https://rpscruz.github.io/pgh-riv-form/" target="_blank" rel="noopener noreferrer" data-pill="riv-form" class="top-pill pill-red active">
+                pgh-riv-form
+            </a>
+            <a href="https://rpscruz.github.io/pgh-surgical-pathology-form/" target="_blank" rel="noopener noreferrer" data-pill="surg-path" class="top-pill pill-blue">
+                surg-path
+            </a>
+            <a href="https://rpscruz.github.io/top-guide/" target="_blank" rel="noopener noreferrer" data-pill="top-guide" class="top-pill pill-emerald">
+                labs-guide
+            </a>
+            <a href="https://labsgen.ai.studio" target="_blank" rel="noopener noreferrer" data-pill="labsgen-ai" class="top-pill pill-violet">
+                labs-ai-assistant
+            </a>
+        </nav>
+
+        <!-- 3. Compact 4-Column Color-Coded Gallery -->
+        <section aria-label="Form Gallery" class="gallery-grid">
+
+            <!-- Card 1: RIV Form (Red) -->
+            <button type="button" data-card="riv-form" class="gallery-card card-red active">
+                <div class="card-banner banner-red">RIV Form</div>
+                <div class="card-body">
+                    <div class="schematic-form" aria-hidden="true">
+                        <div class="schem-bar"></div>
+                        <div class="schem-bar short"></div>
+                        <div class="schem-btn-red"></div>
+                    </div>
+                    <span class="card-slug">pgh-riv-form/</span>
+                    <span class="card-credit">by rpscruz</span>
+                </div>
+            </button>
+
+            <!-- Card 2: Surg Path (Blue) -->
+            <button type="button" data-card="surg-path" class="gallery-card card-blue">
+                <div class="card-banner banner-blue">Surg Path</div>
+                <div class="card-body">
+                    <div class="schematic-doc" aria-hidden="true">
+                        <div class="schem-bar blue"></div>
+                        <div class="schem-bar short"></div>
+                    </div>
+                    <span class="card-slug">pgh-surgical-pathology-form/</span>
+                    <span class="card-credit">by rpscruz</span>
+                </div>
+            </button>
+
+            <!-- Card 3: Labs Guide (Green) -->
+            <button type="button" data-card="top-guide" class="gallery-card card-emerald">
+                <div class="card-banner banner-emerald">Labs Guide</div>
+                <div class="card-body">
+                    <div class="schematic-doc" aria-hidden="true">
+                        <div class="schem-tile emerald" style="width: 100%; height: 6px; border-radius: 3px;"></div>
+                        <div class="schem-bar short"></div>
+                    </div>
+                    <span class="card-slug">top-guide/</span>
+                    <span class="card-credit">by rpscruz</span>
+                </div>
+            </button>
+
+            <!-- Card 4: Labs AI Assistant (Purple) -->
+            <button type="button" data-card="labsgen-ai" class="gallery-card card-violet">
+                <div class="card-banner banner-violet">Labs AI Assistant</div>
+                <div class="card-body">
+                    <div class="schematic-grid" aria-hidden="true">
+                        <div class="schem-tile"></div>
+                        <div class="schem-tile"></div>
+                        <div class="schem-tile"></div>
+                        <div class="schem-tile violet"></div>
+                    </div>
+                    <span class="card-slug">labsgen.ai.studio</span>
+                    <span class="card-credit">by Gio Fernandez</span>
+                </div>
+            </button>
+
+        </section>
+
+        <!-- 4. Always-Visible Live Preview Container -->
+        <section aria-label="Live Page Preview" class="preview-panel">
+            <div class="preview-toolbar">
+                <div class="preview-info">
+                    <span id="selected-dot" class="status-dot red"></span>
+                    <span id="selected-title" class="preview-title">RIV Form</span>
+                    <span id="selected-credit" class="preview-credit">by rpscruz</span>
+                    <span id="selected-url" class="preview-url">https://rpscruz.github.io/pgh-riv-form/</span>
+                </div>
+                <div class="preview-actions">
+                    <button id="copy-btn" type="button" class="btn-secondary">Copy Link</button>
+                    <a id="open-btn" href="https://rpscruz.github.io/pgh-riv-form/" target="_blank" rel="noopener noreferrer" class="btn-primary red">
+                        <span>Open Page</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <iframe
+                id="live-frame"
+                src="https://rpscruz.github.io/pgh-riv-form/"
+                title="Live Page Preview"
+                class="preview-frame"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
+            </iframe>
+
+            <div class="fallback-bar">
+                Preview not loading? Some sites block embedding &mdash;
+                <a id="fallback-link" href="https://rpscruz.github.io/pgh-riv-form/" target="_blank" rel="noopener noreferrer">
+                    open directly in a new tab &nearr;
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Link copied to clipboard</div>
+
+    <script>
+        (function () {
+            const ITEMS = {
+                'riv-form': {
+                    title: 'RIV Form',
+                    url: 'https://rpscruz.github.io/pgh-riv-form/',
+                    color: 'red',
+                    credit: 'by rpscruz'
+                },
+                'surg-path': {
+                    title: 'Surg Path',
+                    url: 'https://rpscruz.github.io/pgh-surgical-pathology-form/',
+                    color: 'blue',
+                    credit: 'by rpscruz'
+                },
+                'top-guide': {
+                    title: 'Labs Guide',
+                    url: 'https://rpscruz.github.io/top-guide/',
+                    color: 'emerald',
+                    credit: 'by rpscruz'
+                },
+                'labsgen-ai': {
+                    title: 'Labs AI Assistant',
+                    url: 'https://labsgen.ai.studio',
+                    color: 'violet',
+                    credit: 'by Gio Fernandez'
+                }
+            };
+
+            let activeId = 'riv-form';
+            let toastTimer = null;
+
+            const cards = document.querySelectorAll('.gallery-card');
+            const pills = document.querySelectorAll('.top-pill');
+            const selectedDot = document.getElementById('selected-dot');
+            const selectedTitle = document.getElementById('selected-title');
+            const selectedCredit = document.getElementById('selected-credit');
+            const selectedUrl = document.getElementById('selected-url');
+            const openBtn = document.getElementById('open-btn');
+            const fallbackLink = document.getElementById('fallback-link');
+            const copyBtn = document.getElementById('copy-btn');
+            const liveFrame = document.getElementById('live-frame');
+            const toast = document.getElementById('toast');
+
+            // Update active pill, gallery card, toolbar, and iframe URL
+            function selectItem(id) {
+                const item = ITEMS[id];
+                if (!item) return;
+
+                activeId = id;
+
+                cards.forEach(function (card) {
+                    card.classList.toggle('active', card.dataset.card === id);
+                });
+
+                pills.forEach(function (pill) {
+                    pill.classList.toggle('active', pill.dataset.pill === id);
+                });
+
+                selectedDot.className = 'status-dot ' + item.color;
+                selectedTitle.textContent = item.title;
+                selectedCredit.textContent = item.credit;
+                selectedUrl.textContent = item.url;
+
+                openBtn.href = item.url;
+                openBtn.className = 'btn-primary ' + item.color;
+                fallbackLink.href = item.url;
+
+                liveFrame.src = item.url;
+            }
+
+            // Copy active URL using textarea fallback for iframe compatibility
+            function copyUrl(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    toast.classList.add('visible');
+                    if (toastTimer) clearTimeout(toastTimer);
+                    toastTimer = setTimeout(function () {
+                        toast.classList.remove('visible');
+                    }, 1800);
+                } catch (err) {
+                    console.error('Copy failed:', err);
+                } finally {
+                    document.body.removeChild(ta);
+                }
+            }
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    selectItem(card.dataset.card);
+                });
+            });
+
+            copyBtn.addEventListener('click', function () {
+                copyUrl(ITEMS[activeId].url);
+            });
+        })();
+    </script>
+</body>
+</html>
