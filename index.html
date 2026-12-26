@@ -7,40 +7,29 @@
     <style>
         /* Design Tokens */
         :root {
-            --bg-page: #ffffff;
-            --bg-subtle: #f8fafc;
-            --border-subtle: #e2e8f0;
-            --border-strong: #cbd5e1;
-            --text-primary: #0f172a;
-            --text-secondary: #64748b;
-            --text-muted: #94a3b8;
+            --bg-page: #f1f3f4;
+            --bg-surface: #ffffff;
+            --border-card: #dadce0;
+            --text-primary: #202124;
+            --text-secondary: #5f6368;
+            --text-muted: #80868b;
 
-            --red-500: #ef4444;
-            --red-600: #dc2626;
-            --red-700: #b91c1c;
-            --red-ring: rgba(239, 68, 68, 0.22);
+            /* Tool Accents (preserving index.html palette) */
+            --red-500: #ec4899;
+            --red-600: #db2777;
+            --red-100: #fce7f3;
 
             --blue-500: #3b82f6;
             --blue-600: #2563eb;
-            --blue-700: #1d4ed8;
-            --blue-ring: rgba(59, 130, 246, 0.22);
+            --blue-100: #dbeafe;
 
-            --violet-500: #8b5cf6;
-            --violet-600: #7c3aed;
-            --violet-700: #6d28d9;
-            --violet-200: #ddd6fe;
-            --violet-ring: rgba(139, 92, 246, 0.22);
+            --emerald-500: #14b8a6;
+            --emerald-600: #0d9488;
+            --emerald-100: #ccfbf1;
 
-            --emerald-500: #10b981;
-            --emerald-600: #059669;
-            --emerald-700: #047857;
-            --emerald-200: #a7f3d0;
-            --emerald-ring: rgba(16, 185, 129, 0.22);
-
-            --radius-sm: 6px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-pill: 9999px;
+            --violet-500: #a855f7;
+            --violet-600: #9333ea;
+            --violet-100: #f3e8ff;
 
             --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -55,480 +44,416 @@
 
         body {
             background-color: var(--bg-page);
-            color: #1e293b;
+            color: var(--text-primary);
             font-family: var(--font-sans);
             min-height: 100vh;
-            padding: 20px 16px;
+            padding: 36px 20px 48px;
             -webkit-font-smoothing: antialiased;
             line-height: 1.4;
         }
 
         .container {
             width: 100%;
-            max-width: 1024px;
+            max-width: 720px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 20px;
         }
 
         /* Header */
         .page-header {
-            text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 6px;
         }
 
         .page-header h1 {
-            font-size: 1.45rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
             color: var(--text-primary);
         }
 
         .page-header p {
-            font-size: 0.85rem;
-            font-weight: 500;
+            font-size: 0.9rem;
             color: var(--text-secondary);
         }
 
-        /* Top Pill Bar */
-        .pill-bar {
-            background-color: var(--bg-subtle);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 8px 14px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 8px;
-        }
-
-        .pill-bar-label {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            margin-right: 4px;
-        }
-
-        .top-pill {
-            border: none;
-            cursor: pointer;
-            padding: 6px 12px;
-            border-radius: var(--radius-sm);
-            font-family: var(--font-mono);
-            font-size: 12px;
-            font-weight: 600;
-            color: #ffffff;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
-        }
-
-        .top-pill:active {
-            transform: scale(0.98);
-        }
-
-        .pill-red {
-            background-color: var(--red-500);
-        }
-        .pill-red:hover {
-            background-color: var(--red-600);
-        }
-        .pill-red.active {
-            box-shadow: 0 0 0 3px var(--red-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
-        }
-
-        .pill-blue {
-            background-color: var(--blue-500);
-        }
-        .pill-blue:hover {
-            background-color: var(--blue-600);
-        }
-        .pill-blue.active {
-            box-shadow: 0 0 0 3px var(--blue-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
-        }
-
-        .pill-violet {
-            background-color: var(--violet-500);
-        }
-        .pill-violet:hover {
-            background-color: var(--violet-600);
-        }
-        .pill-violet.active {
-            box-shadow: 0 0 0 3px var(--violet-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
-        }
-
-        .pill-emerald {
-            background-color: var(--emerald-500);
-        }
-        .pill-emerald:hover {
-            background-color: var(--emerald-600);
-        }
-        .pill-emerald.active {
-            box-shadow: 0 0 0 3px var(--emerald-ring), 0 1px 2px rgba(0, 0, 0, 0.08);
-        }
-
-        /* Compact 4-Column Gallery Grid */
-        .gallery-grid {
+        /* Template Gallery Grid */
+        .template-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 10px;
+            gap: 14px;
             width: 100%;
-            max-width: 920px;
-            margin: 0 auto;
         }
 
-        .gallery-card {
-            background-color: #ffffff;
-            border-radius: var(--radius-md);
-            border: 2px solid var(--border-subtle);
+        /* Individual Template Link Item */
+        .template-item {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .template-item:focus-visible .doc-sheet {
+            border-color: var(--blue-600);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Compact White Document Sheet Thumbnail */
+        .doc-sheet {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-card);
+            border-radius: 5px;
             overflow: hidden;
+            box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
             display: flex;
             flex-direction: column;
-            text-align: center;
-            cursor: pointer;
-            padding: 0;
-            font-family: inherit;
-            transition: box-shadow 0.15s ease, transform 0.12s ease;
+            padding: 12px 11px;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
         }
 
-        .gallery-card:hover {
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+        .template-item:hover .doc-sheet {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(60, 64, 67, 0.12);
         }
 
-        .gallery-card:active {
-            transform: scale(0.99);
+        .template-item[data-accent="red"]:hover .doc-sheet { border-color: var(--red-500); }
+        .template-item[data-accent="blue"]:hover .doc-sheet { border-color: var(--blue-500); }
+        .template-item[data-accent="emerald"]:hover .doc-sheet { border-color: var(--emerald-500); }
+        .template-item[data-accent="violet"]:hover .doc-sheet { border-color: var(--violet-500); }
+
+        /* Left Accent Stripe (for doc 1 / form style) */
+        .accent-stripe-left {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 5px;
         }
 
-        .card-red {
-            border-color: var(--red-500);
-        }
-        .card-red.active {
-            box-shadow: 0 0 0 4px var(--red-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
-        }
-
-        .card-blue {
-            border-color: var(--blue-500);
-        }
-        .card-blue.active {
-            box-shadow: 0 0 0 4px var(--blue-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        /* Top Accent Bar (for doc 2-4 / clean header style) */
+        .accent-dash-row {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 6px;
         }
 
-        .card-violet {
-            border-color: var(--violet-500);
-        }
-        .card-violet.active {
-            box-shadow: 0 0 0 4px var(--violet-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
+        .accent-dash {
+            height: 2.5px;
+            border-radius: 2px;
         }
 
-        .card-emerald {
-            border-color: var(--emerald-500);
-        }
-        .card-emerald.active {
-            box-shadow: 0 0 0 4px var(--emerald-ring), 0 2px 6px rgba(15, 23, 42, 0.06);
-        }
-
-        .card-banner {
-            color: #ffffff;
-            padding: 6px 8px;
-            font-size: 12px;
+        /* Mini Document Typography */
+        .doc-kicker {
+            font-size: 7px;
             font-weight: 700;
-            letter-spacing: 0.02em;
-            width: 100%;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
         }
 
-        .banner-red { background-color: var(--red-500); }
-        .banner-blue { background-color: var(--blue-500); }
-        .banner-violet { background-color: var(--violet-500); }
-        .banner-emerald { background-color: var(--emerald-500); }
-
-        .card-body {
-            padding: 10px 12px 9px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 7px;
-            width: 100%;
+        .doc-title {
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+            text-transform: uppercase;
         }
 
-        /* Minimal Schematic Previews */
-        .schematic-form {
-            width: 100%;
-            max-width: 110px;
+        .doc-title.normal-case {
+            text-transform: none;
+            font-size: 11px;
+        }
+
+        .doc-subtitle {
+            font-size: 7.5px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        /* Faux Document Content Lines & Blocks */
+        .doc-body {
             display: flex;
             flex-direction: column;
             gap: 4px;
-            align-items: center;
+            flex: 1;
         }
 
-        .schem-bar {
-            height: 6px;
-            border-radius: 3px;
-            background-color: #e2e8f0;
+        .faux-line {
+            height: 3px;
+            border-radius: 2px;
+            background-color: #e8eaed;
             width: 100%;
-        }
-        .schem-bar.short {
-            width: 78%;
-        }
-        .schem-btn-red {
-            height: 11px;
-            width: 60px;
-            border-radius: 3px;
-            background-color: var(--red-500);
-            margin-top: 2px;
-        }
-        .schem-btn-blue {
-            height: 11px;
-            width: 60px;
-            border-radius: 3px;
-            background-color: var(--blue-500);
-            margin-top: 2px;
         }
 
-        .schematic-doc {
+        .faux-line.w-90 { width: 90%; }
+        .faux-line.w-75 { width: 75%; }
+        .faux-line.w-60 { width: 60%; }
+        .faux-line.w-45 { width: 45%; }
+        .faux-line.thick { height: 4.5px; }
+
+        .faux-field {
+            height: 9px;
+            border-radius: 2px;
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
             width: 100%;
-            max-width: 110px;
-            background-color: #f1f5f9;
-            border-radius: 6px;
-            padding: 7px;
+        }
+
+        .faux-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+        }
+
+        .faux-pill-row {
             display: flex;
-            flex-direction: column;
-            gap: 5px;
-            align-items: center;
-        }
-        .schem-bar.violet {
-            background-color: var(--violet-200);
-        }
-        .schem-bar.blue {
-            background-color: #bfdbfe;
+            gap: 3px;
+            margin-top: 2px;
         }
 
-        .schematic-grid {
+        .faux-chip {
+            height: 7px;
+            width: 24px;
+            border-radius: 2px;
+        }
+
+        .faux-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 4px;
-            width: 58px;
+            margin-top: 2px;
         }
-        .schem-tile {
-            height: 12px;
+
+        .faux-box {
+            height: 18px;
             border-radius: 2px;
-            background-color: #e2e8f0;
-        }
-        .schem-tile.violet {
-            background-color: var(--violet-200);
-        }
-        .schem-tile.emerald {
-            background-color: var(--emerald-200);
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
         }
 
-        .card-slug {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            color: var(--text-secondary);
-            white-space: nowrap;
+        /* Static Mini Website Container Preview */
+        .mini-site {
+            width: 100%;
+            flex: 1;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            background-color: #f8fafc;
             overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
-        }
-
-        .card-credit {
-            font-size: 10px;
-            font-weight: 600;
-            color: var(--text-muted);
-            white-space: nowrap;
-        }
-
-        /* Live Preview Container */
-        .preview-panel {
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-subtle);
-            overflow: hidden;
-            background-color: #ffffff;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
             display: flex;
             flex-direction: column;
+            margin-top: 2px;
+            margin-bottom: 4px;
         }
 
-        .preview-toolbar {
-            padding: 10px 16px;
-            background-color: var(--bg-subtle);
-            border-bottom: 1px solid var(--border-subtle);
+        /* Static Mini Website Container Preview (Scaled Live Snapshot) */
+        .mini-site {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            background-color: #ffffff;
+            overflow: hidden;
+            margin-top: 2px;
+            margin-bottom: 4px;
+        }
+
+        .mini-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 400%;
+            height: 400%;
+            border: none;
+            transform: scale(0.25);
+            transform-origin: top left;
+            pointer-events: none;
+            background-color: #ffffff;
+        }
+
+        .mini-header-bar {
+            height: 8px;
+            border-radius: 2px;
             display: flex;
-            flex-wrap: wrap;
+            align-items: center;
+            padding: 0 4px;
+            font-size: 4.5px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+        }
+
+        .mini-input {
+            height: 7px;
+            border: 1px solid #e2e8f0;
+            border-radius: 2px;
+            background-color: #f8fafc;
+            padding: 0 3px;
+            display: flex;
+            align-items: center;
+            font-size: 4px;
+            color: #94a3b8;
+        }
+
+        .mini-input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px;
+        }
+
+        .mini-btn {
+            height: 8px;
+            border-radius: 2px;
+            color: #ffffff;
+            font-size: 4.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: auto;
+        }
+
+        .mini-pill-row {
+            display: flex;
+            gap: 2px;
+        }
+
+        .mini-pill {
+            padding: 1.5px 4px;
+            border-radius: 9999px;
+            font-size: 4px;
+            font-weight: 700;
+        }
+
+        .mini-chat-bubble {
+            padding: 3px 4px;
+            border-radius: 3px;
+            font-size: 4px;
+            line-height: 1.25;
+            color: #334155;
+        }
+
+        .mini-chat-bubble.user {
+            background-color: #f1f5f9;
+            align-self: flex-end;
+            max-width: 82%;
+        }
+
+        .mini-chat-bubble.ai {
+            background-color: var(--violet-100);
+            color: var(--violet-600);
+            align-self: flex-start;
+            max-width: 88%;
+            font-weight: 600;
+        }
+
+        .doc-footer {
+            margin-top: auto;
+            padding-top: 6px;
+            border-top: 1px solid #f1f3f4;
+            display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-        }
-
-        .preview-info {
-            min-width: 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex: 1 1 200px;
-        }
-
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: var(--radius-pill);
-            flex-shrink: 0;
-            background-color: var(--red-500);
-        }
-        .status-dot.red { background-color: var(--red-500); }
-        .status-dot.blue { background-color: var(--blue-500); }
-        .status-dot.violet { background-color: var(--violet-500); }
-        .status-dot.emerald { background-color: var(--emerald-500); }
-
-        .preview-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--text-primary);
-            white-space: nowrap;
-        }
-
-        .preview-url {
             font-family: var(--font-mono);
-            font-size: 12px;
-            color: var(--text-secondary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            font-size: 6.5px;
+            color: var(--text-muted);
         }
 
-        .preview-credit {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            background-color: #e2e8f0;
-            padding: 2px 8px;
-            border-radius: var(--radius-pill);
-            white-space: nowrap;
-            flex-shrink: 0;
+        .doc-footer-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 9999px;
         }
 
-        .preview-actions {
+        /* Metadata Below the White Document Sheet */
+        .template-meta {
+            padding: 7px 2px 2px;
             display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1px;
         }
 
-        .btn-secondary {
-            cursor: pointer;
-            padding: 6px 12px;
-            border-radius: var(--radius-pill);
-            font-size: 12px;
+        .template-name {
+            font-size: 12.5px;
             font-weight: 600;
-            border: 1px solid var(--border-strong);
-            background-color: #ffffff;
-            color: #334155;
-            transition: background-color 0.15s ease;
+            color: var(--text-primary);
+            line-height: 1.25;
         }
 
-        .btn-secondary:hover {
-            background-color: #f1f5f9;
+        .template-item:hover .template-name {
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
-        .btn-primary {
-            text-decoration: none;
-            padding: 6px 14px;
-            border-radius: var(--radius-pill);
-            font-size: 12px;
-            font-weight: 600;
-            color: #ffffff;
-            background-color: var(--red-600);
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        .template-credit {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .template-badge {
+            margin-top: 4px;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            transition: background-color 0.15s ease;
-        }
-
-        .btn-primary.red { background-color: var(--red-600); }
-        .btn-primary.red:hover { background-color: var(--red-700); }
-
-        .btn-primary.blue { background-color: var(--blue-600); }
-        .btn-primary.blue:hover { background-color: var(--blue-700); }
-
-        .btn-primary.violet { background-color: var(--violet-600); }
-        .btn-primary.violet:hover { background-color: var(--violet-700); }
-
-        .btn-primary.emerald { background-color: var(--emerald-600); }
-        .btn-primary.emerald:hover { background-color: var(--emerald-700); }
-
-        .preview-frame {
-            width: 100%;
-            height: 62vh;
-            min-height: 440px;
-            border: none;
-            background-color: #ffffff;
-            display: block;
-        }
-
-        .fallback-bar {
-            padding: 8px 16px;
-            background-color: var(--bg-subtle);
-            border-top: 1px solid var(--border-subtle);
-            font-size: 12px;
-            color: var(--text-secondary);
-            text-align: center;
-        }
-
-        .fallback-bar a {
-            color: var(--blue-600);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .fallback-bar a:hover {
-            text-decoration: underline;
-        }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: var(--text-primary);
+            padding: 1.5px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
             color: #ffffff;
-            font-size: 12px;
-            font-weight: 500;
-            padding: 10px 16px;
-            border-radius: var(--radius-pill);
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(8px);
-            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
-        .toast.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .badge-red { background-color: var(--red-600); }
+        .badge-blue { background-color: var(--blue-600); }
+        .badge-emerald { background-color: var(--emerald-600); }
+        .badge-violet { background-color: var(--violet-600); }
 
-        /* Responsive Adjustments */
-        @media (max-width: 768px) {
-            .gallery-grid {
+        /* Color Helpers */
+        .bg-red { background-color: var(--red-500); }
+        .bg-red-soft { background-color: var(--red-100); }
+        .text-red { color: var(--red-600); }
+
+        .bg-blue { background-color: var(--blue-500); }
+        .bg-blue-soft { background-color: var(--blue-100); }
+        .text-blue { color: var(--blue-600); }
+
+        .bg-emerald { background-color: var(--emerald-500); }
+        .bg-emerald-soft { background-color: var(--emerald-100); }
+        .text-emerald { color: var(--emerald-600); }
+
+        .bg-violet { background-color: var(--violet-500); }
+        .bg-violet-soft { background-color: var(--violet-100); }
+        .text-violet { color: var(--violet-600); }
+
+        /* Responsive Grid */
+        @media (max-width: 720px) {
+            .template-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
             }
         }
-        @media (max-width: 520px) {
-            .gallery-grid {
-                grid-template-columns: 1fr;
+
+        @media (max-width: 420px) {
+            body {
+                padding: 20px 14px 32px;
             }
-            .pill-bar {
-                justify-content: center;
+            .template-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
             }
-            .preview-url {
-                display: none;
+            .page-header {
+                text-align: center;
             }
         }
     </style>
@@ -537,231 +462,138 @@
 
     <main class="container">
 
-        <!-- 1. Centered Title & Dot-Separated Subtitle -->
+        <!-- Header -->
         <header class="page-header">
             <h1>PGH Labs Guides and Helpers</h1>
-            <p>RIV Form &middot; Surg Path &middot; Labs Guide &middot; Labs AI Assistant</p>
+            <p>Select any form or guide below to open it directly.</p>
         </header>
 
-        <!-- 2. Compact Rounded Pill Bar -->
-        <nav aria-label="Quick Select Bar" class="pill-bar">
-            <span class="pill-bar-label">Pages</span>
-            <a href="https://rpscruz.github.io/pgh-riv-form/" target="_blank" rel="noopener noreferrer" data-pill="riv-form" class="top-pill pill-red active">
-                pgh-riv-form
-            </a>
-            <a href="https://rpscruz.github.io/pgh-surgical-pathology-form/" target="_blank" rel="noopener noreferrer" data-pill="surg-path" class="top-pill pill-blue">
-                surg-path
-            </a>
-            <a href="https://rpscruz.github.io/top-guide/" target="_blank" rel="noopener noreferrer" data-pill="top-guide" class="top-pill pill-emerald">
-                labs-guide
-            </a>
-            <a href="https://labsgen.ai.studio" target="_blank" rel="noopener noreferrer" data-pill="labsgen-ai" class="top-pill pill-violet">
-                labs-ai-assistant
-            </a>
-        </nav>
+        <!-- Template Gallery Grid (Direct Links, No Live Preview) -->
+        <section aria-label="Labs Forms and Guides Gallery" class="template-grid">
 
-        <!-- 3. Compact 4-Column Color-Coded Gallery -->
-        <section aria-label="Form Gallery" class="gallery-grid">
-
-            <!-- Card 1: RIV Form (Red) -->
-            <button type="button" data-card="riv-form" class="gallery-card card-red active">
-                <div class="card-banner banner-red">RIV Form</div>
-                <div class="card-body">
-                    <div class="schematic-form" aria-hidden="true">
-                        <div class="schem-bar"></div>
-                        <div class="schem-bar short"></div>
-                        <div class="schem-btn-red"></div>
+            <!-- 1. RIV Form (Pink/Red) -->
+            <a href="https://rpscruz.github.io/pgh-riv-form/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="red">
+                <div class="doc-sheet" aria-hidden="true">
+                    <div class="accent-stripe-left bg-red"></div>
+                    <div style="padding-left: 4px; display: flex; flex-direction: column; height: 100%;">
+                        <div class="doc-kicker text-red">Request Form</div>
+                        <div class="doc-title">PGH<br>RIV Form</div>
+                        <div class="mini-site">
+                            <iframe
+                                src="https://rpscruz.github.io/pgh-riv-form/"
+                                title="RIV Form preview"
+                                class="mini-iframe"
+                                loading="lazy"
+                                tabindex="-1"
+                                sandbox="allow-scripts allow-same-origin">
+                            </iframe>
+                        </div>
+                        <div class="doc-footer">
+                            <span>pgh-riv-form/</span>
+                            <span class="doc-footer-dot bg-red"></span>
+                        </div>
                     </div>
-                    <span class="card-slug">pgh-riv-form/</span>
-                    <span class="card-credit">by rpscruz</span>
                 </div>
-            </button>
+                <div class="template-meta">
+                    <span class="template-name">RIV Form</span>
+                    <span class="template-credit">by rpscruz</span>
+                    <span class="template-badge badge-red">Form</span>
+                </div>
+            </a>
 
-            <!-- Card 2: Surg Path (Blue) -->
-            <button type="button" data-card="surg-path" class="gallery-card card-blue">
-                <div class="card-banner banner-blue">Surg Path</div>
-                <div class="card-body">
-                    <div class="schematic-doc" aria-hidden="true">
-                        <div class="schem-bar blue"></div>
-                        <div class="schem-bar short"></div>
+            <!-- 2. Surg Path (Blue) -->
+            <a href="https://rpscruz.github.io/pgh-surgical-pathology-form/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="blue">
+                <div class="doc-sheet" aria-hidden="true">
+                    <div class="accent-dash-row">
+                        <div class="accent-dash bg-blue" style="width: 24px;"></div>
+                        <div class="accent-dash bg-blue-soft" style="width: 10px;"></div>
                     </div>
-                    <span class="card-slug">pgh-surgical-pathology-form/</span>
-                    <span class="card-credit">by rpscruz</span>
-                </div>
-            </button>
-
-            <!-- Card 3: Labs Guide (Green) -->
-            <button type="button" data-card="top-guide" class="gallery-card card-emerald">
-                <div class="card-banner banner-emerald">Labs Guide</div>
-                <div class="card-body">
-                    <div class="schematic-doc" aria-hidden="true">
-                        <div class="schem-tile emerald" style="width: 100%; height: 6px; border-radius: 3px;"></div>
-                        <div class="schem-bar short"></div>
+                    <div class="doc-title normal-case text-blue">Surg Path Form</div>
+                    <div class="mini-site">
+                        <iframe
+                            src="https://rpscruz.github.io/pgh-surgical-pathology-form/"
+                            title="Surg Path Form preview"
+                            class="mini-iframe"
+                            loading="lazy"
+                            tabindex="-1"
+                            sandbox="allow-scripts allow-same-origin">
+                        </iframe>
                     </div>
-                    <span class="card-slug">top-guide/</span>
-                    <span class="card-credit">by rpscruz</span>
-                </div>
-            </button>
-
-            <!-- Card 4: Labs AI Assistant (Purple) -->
-            <button type="button" data-card="labsgen-ai" class="gallery-card card-violet">
-                <div class="card-banner banner-violet">Labs AI Assistant</div>
-                <div class="card-body">
-                    <div class="schematic-grid" aria-hidden="true">
-                        <div class="schem-tile"></div>
-                        <div class="schem-tile"></div>
-                        <div class="schem-tile"></div>
-                        <div class="schem-tile violet"></div>
+                    <div class="doc-footer">
+                        <span>surg-path-form/</span>
+                        <span class="doc-footer-dot bg-blue"></span>
                     </div>
-                    <span class="card-slug">labsgen.ai.studio</span>
-                    <span class="card-credit">by Gio Fernandez</span>
                 </div>
-            </button>
-
-        </section>
-
-        <!-- 4. Always-Visible Live Preview Container -->
-        <section aria-label="Live Page Preview" class="preview-panel">
-            <div class="preview-toolbar">
-                <div class="preview-info">
-                    <span id="selected-dot" class="status-dot red"></span>
-                    <span id="selected-title" class="preview-title">RIV Form</span>
-                    <span id="selected-credit" class="preview-credit">by rpscruz</span>
-                    <span id="selected-url" class="preview-url">https://rpscruz.github.io/pgh-riv-form/</span>
+                <div class="template-meta">
+                    <span class="template-name">Surg Path</span>
+                    <span class="template-credit">by rpscruz</span>
+                    <span class="template-badge badge-blue">Form</span>
                 </div>
-                <div class="preview-actions">
-                    <button id="copy-btn" type="button" class="btn-secondary">Copy Link</button>
-                    <a id="open-btn" href="https://rpscruz.github.io/pgh-riv-form/" target="_blank" rel="noopener noreferrer" class="btn-primary red">
-                        <span>Open Page</span>
-                        <span aria-hidden="true">&nearr;</span>
-                    </a>
+            </a>
+
+            <!-- 3. Labs Guide (Emerald/Mint) -->
+            <a href="https://rpscruz.github.io/top-guide/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="emerald">
+                <div class="doc-sheet" aria-hidden="true">
+                    <div class="accent-dash-row">
+                        <div class="accent-dash bg-emerald" style="width: 16px;"></div>
+                        <div class="accent-dash bg-emerald-soft" style="width: 16px;"></div>
+                    </div>
+                    <div class="doc-title normal-case">Labs Guide</div>
+                    <div class="mini-site">
+                        <iframe
+                            src="https://rpscruz.github.io/top-guide/"
+                            title="Labs Guide preview"
+                            class="mini-iframe"
+                            loading="lazy"
+                            tabindex="-1"
+                            sandbox="allow-scripts allow-same-origin">
+                        </iframe>
+                    </div>
+                    <div class="doc-footer">
+                        <span>top-guide/</span>
+                        <span class="doc-footer-dot bg-emerald"></span>
+                    </div>
                 </div>
-            </div>
+                <div class="template-meta">
+                    <span class="template-name">Labs Guide</span>
+                    <span class="template-credit">by rpscruz</span>
+                    <span class="template-badge badge-emerald">Guide</span>
+                </div>
+            </a>
 
-            <iframe
-                id="live-frame"
-                src="https://rpscruz.github.io/pgh-riv-form/"
-                title="Live Page Preview"
-                class="preview-frame"
-                sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
-            </iframe>
+            <!-- 4. Labs AI Assistant (Purple) -->
+            <a href="https://labsgen.ai.studio" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="violet">
+                <div class="doc-sheet" aria-hidden="true">
+                    <div class="accent-dash-row">
+                        <div class="accent-dash bg-violet" style="width: 12px;"></div>
+                        <div class="accent-dash bg-violet-soft" style="width: 24px;"></div>
+                    </div>
+                    <div class="doc-title normal-case">Labs AI Assistant</div>
+                    <div class="mini-site">
+                        <iframe
+                            src="https://labsgen.ai.studio"
+                            title="Labs AI Assistant preview"
+                            class="mini-iframe"
+                            loading="lazy"
+                            tabindex="-1"
+                            sandbox="allow-scripts allow-same-origin">
+                        </iframe>
+                    </div>
+                    <div class="doc-footer">
+                        <span>labsgen.ai.studio</span>
+                        <span class="doc-footer-dot bg-violet"></span>
+                    </div>
+                </div>
+                <div class="template-meta">
+                    <span class="template-name">Labs AI Assistant</span>
+                    <span class="template-credit">by Gio Fernandez</span>
+                    <span class="template-badge badge-violet">AI Tool</span>
+                </div>
+            </a>
 
-            <div class="fallback-bar">
-                Preview not loading? Some sites block embedding &mdash;
-                <a id="fallback-link" href="https://rpscruz.github.io/pgh-riv-form/" target="_blank" rel="noopener noreferrer">
-                    open directly in a new tab &nearr;
-                </a>
-            </div>
         </section>
 
     </main>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="toast" role="status" aria-live="polite">Link copied to clipboard</div>
-
-    <script>
-        (function () {
-            const ITEMS = {
-                'riv-form': {
-                    title: 'RIV Form',
-                    url: 'https://rpscruz.github.io/pgh-riv-form/',
-                    color: 'red',
-                    credit: 'by rpscruz'
-                },
-                'surg-path': {
-                    title: 'Surg Path',
-                    url: 'https://rpscruz.github.io/pgh-surgical-pathology-form/',
-                    color: 'blue',
-                    credit: 'by rpscruz'
-                },
-                'top-guide': {
-                    title: 'Labs Guide',
-                    url: 'https://rpscruz.github.io/top-guide/',
-                    color: 'emerald',
-                    credit: 'by rpscruz'
-                },
-                'labsgen-ai': {
-                    title: 'Labs AI Assistant',
-                    url: 'https://labsgen.ai.studio',
-                    color: 'violet',
-                    credit: 'by Gio Fernandez'
-                }
-            };
-
-            let activeId = 'riv-form';
-            let toastTimer = null;
-
-            const cards = document.querySelectorAll('.gallery-card');
-            const pills = document.querySelectorAll('.top-pill');
-            const selectedDot = document.getElementById('selected-dot');
-            const selectedTitle = document.getElementById('selected-title');
-            const selectedCredit = document.getElementById('selected-credit');
-            const selectedUrl = document.getElementById('selected-url');
-            const openBtn = document.getElementById('open-btn');
-            const fallbackLink = document.getElementById('fallback-link');
-            const copyBtn = document.getElementById('copy-btn');
-            const liveFrame = document.getElementById('live-frame');
-            const toast = document.getElementById('toast');
-
-            // Update active pill, gallery card, toolbar, and iframe URL
-            function selectItem(id) {
-                const item = ITEMS[id];
-                if (!item) return;
-
-                activeId = id;
-
-                cards.forEach(function (card) {
-                    card.classList.toggle('active', card.dataset.card === id);
-                });
-
-                pills.forEach(function (pill) {
-                    pill.classList.toggle('active', pill.dataset.pill === id);
-                });
-
-                selectedDot.className = 'status-dot ' + item.color;
-                selectedTitle.textContent = item.title;
-                selectedCredit.textContent = item.credit;
-                selectedUrl.textContent = item.url;
-
-                openBtn.href = item.url;
-                openBtn.className = 'btn-primary ' + item.color;
-                fallbackLink.href = item.url;
-
-                liveFrame.src = item.url;
-            }
-
-            // Copy active URL using textarea fallback for iframe compatibility
-            function copyUrl(text) {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.style.position = 'fixed';
-                ta.style.left = '-9999px';
-                document.body.appendChild(ta);
-                ta.select();
-                try {
-                    document.execCommand('copy');
-                    toast.classList.add('visible');
-                    if (toastTimer) clearTimeout(toastTimer);
-                    toastTimer = setTimeout(function () {
-                        toast.classList.remove('visible');
-                    }, 1800);
-                } catch (err) {
-                    console.error('Copy failed:', err);
-                } finally {
-                    document.body.removeChild(ta);
-                }
-            }
-
-            cards.forEach(function (card) {
-                card.addEventListener('click', function () {
-                    selectItem(card.dataset.card);
-                });
-            });
-
-            copyBtn.addEventListener('click', function () {
-                copyUrl(ITEMS[activeId].url);
-            });
-        })();
-    </script>
 </body>
 </html>
