@@ -15,17 +15,25 @@
             --text-muted: #80868b;
 
             /* Tool Accents (preserving index.html palette) */
-            --red-500: #ec4899;
-            --red-600: #db2777;
-            --red-100: #fce7f3;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --red-100: #fee2e2;
 
             --blue-500: #3b82f6;
             --blue-600: #2563eb;
             --blue-100: #dbeafe;
 
-            --emerald-500: #14b8a6;
-            --emerald-600: #0d9488;
-            --emerald-100: #ccfbf1;
+            --emerald-500: #22c55e;
+            --emerald-600: #16a34a;
+            --emerald-100: #dcfce7;
+
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-100: #fce7f3;
+
+            --amber-500: #f59e0b;
+            --amber-600: #d97706;
+            --amber-100: #fef3c7;
 
             --violet-500: #a855f7;
             --violet-600: #9333ea;
@@ -54,11 +62,11 @@
 
         .container {
             width: 100%;
-            max-width: 720px;
+            max-width: 1120px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 24px;
         }
 
         /* Header */
@@ -69,10 +77,11 @@
         }
 
         .page-header h1 {
-            font-size: 1.5rem;
+            font-size: 2.25rem;
             font-weight: 700;
             letter-spacing: -0.02em;
             color: var(--text-primary);
+            line-height: 1.2;
         }
 
         .page-header p {
@@ -83,8 +92,8 @@
         /* Template Gallery Grid */
         .template-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 18px;
             width: 100%;
         }
 
@@ -110,12 +119,12 @@
             aspect-ratio: 4 / 5;
             background-color: var(--bg-surface);
             border: 1px solid var(--border-card);
-            border-radius: 5px;
+            border-radius: 6px;
             overflow: hidden;
             box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
             display: flex;
             flex-direction: column;
-            padding: 12px 11px;
+            padding: 14px 12px;
             transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
         }
 
@@ -127,6 +136,8 @@
         .template-item[data-accent="red"]:hover .doc-sheet { border-color: var(--red-500); }
         .template-item[data-accent="blue"]:hover .doc-sheet { border-color: var(--blue-500); }
         .template-item[data-accent="emerald"]:hover .doc-sheet { border-color: var(--emerald-500); }
+        .template-item[data-accent="pink"]:hover .doc-sheet { border-color: var(--pink-500); }
+        .template-item[data-accent="amber"]:hover .doc-sheet { border-color: var(--amber-500); }
         .template-item[data-accent="violet"]:hover .doc-sheet { border-color: var(--violet-500); }
 
         /* Left Accent Stripe (for doc 1 / form style) */
@@ -160,13 +171,18 @@
         }
 
         .doc-title {
-            font-size: 11px;
+            font-size: 13.5px;
             font-weight: 800;
             line-height: 1.15;
             letter-spacing: -0.02em;
             color: var(--text-primary);
             margin-bottom: 3px;
             text-transform: uppercase;
+        }
+
+        .doc-title.normal-case {
+            text-transform: none;
+            font-size: 14px;
         }
 
         .doc-title.normal-case {
@@ -386,7 +402,7 @@
         }
 
         .template-name {
-            font-size: 12.5px;
+            font-size: 14.5px;
             font-weight: 600;
             color: var(--text-primary);
             line-height: 1.25;
@@ -417,6 +433,8 @@
         .badge-red { background-color: var(--red-600); }
         .badge-blue { background-color: var(--blue-600); }
         .badge-emerald { background-color: var(--emerald-600); }
+        .badge-pink { background-color: var(--pink-600); }
+        .badge-amber { background-color: var(--amber-600); }
         .badge-violet { background-color: var(--violet-600); }
 
         /* Color Helpers */
@@ -432,12 +450,27 @@
         .bg-emerald-soft { background-color: var(--emerald-100); }
         .text-emerald { color: var(--emerald-600); }
 
+        .bg-pink { background-color: var(--pink-500); }
+        .bg-pink-soft { background-color: var(--pink-100); }
+        .text-pink { color: var(--pink-600); }
+
+        .bg-amber { background-color: var(--amber-500); }
+        .bg-amber-soft { background-color: var(--amber-100); }
+        .text-amber { color: var(--amber-600); }
+
         .bg-violet { background-color: var(--violet-500); }
         .bg-violet-soft { background-color: var(--violet-100); }
         .text-violet { color: var(--violet-600); }
 
         /* Responsive Grid */
-        @media (max-width: 720px) {
+        @media (max-width: 900px) {
+            .template-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
             .template-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 14px;
@@ -446,14 +479,17 @@
 
         @media (max-width: 420px) {
             body {
-                padding: 20px 14px 32px;
+                padding: 20px 12px 32px;
+            }
+            .page-header h1 {
+                font-size: 1.75rem;
             }
             .template-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
+                gap: 12px;
             }
-            .page-header {
-                text-align: center;
+            .doc-sheet {
+                padding: 12px 10px;
             }
         }
     </style>
@@ -465,50 +501,50 @@
         <!-- Header -->
         <header class="page-header">
             <h1>PGH Labs Guides and Helpers</h1>
-            <p>Select any form or guide below to open it directly.</p>
+            <p>Quick-access forms, guides, and tools for PGH rounds and diagnostics</p>
         </header>
 
-        <!-- Template Gallery Grid (Direct Links, No Live Preview) -->
-        <section aria-label="Labs Forms and Guides Gallery" class="template-grid">
+        <!-- Template Gallery Grid -->
+        <section aria-label="Labs Guides and Forms" class="template-grid">
 
-            <!-- 1. RIV Form (Pink/Red) -->
+            <!-- 1. PGH RIV Form (Red) -->
             <a href="https://rpscruz.github.io/pgh-riv-form/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="red">
                 <div class="doc-sheet" aria-hidden="true">
-                    <div class="accent-stripe-left bg-red"></div>
-                    <div style="padding-left: 4px; display: flex; flex-direction: column; height: 100%;">
-                        <div class="doc-kicker text-red">Request Form</div>
-                        <div class="doc-title">PGH<br>RIV Form</div>
-                        <div class="mini-site">
-                            <iframe
-                                src="https://rpscruz.github.io/pgh-riv-form/"
-                                title="RIV Form preview"
-                                class="mini-iframe"
-                                loading="lazy"
-                                tabindex="-1"
-                                sandbox="allow-scripts allow-same-origin">
-                            </iframe>
-                        </div>
-                        <div class="doc-footer">
-                            <span>pgh-riv-form/</span>
-                            <span class="doc-footer-dot bg-red"></span>
-                        </div>
+                    <div class="accent-dash-row">
+                        <div class="accent-dash bg-red" style="width: 24px;"></div>
+                        <div class="accent-dash bg-red-soft" style="width: 10px;"></div>
+                    </div>
+                    <div class="doc-title normal-case text-red">PGH RIV Form</div>
+                    <div class="mini-site">
+                        <iframe
+                            src="https://rpscruz.github.io/pgh-riv-form/"
+                            title="PGH RIV Form preview"
+                            class="mini-iframe"
+                            loading="lazy"
+                            tabindex="-1"
+                            sandbox="allow-scripts allow-same-origin">
+                        </iframe>
+                    </div>
+                    <div class="doc-footer">
+                        <span>pgh-riv-form/</span>
+                        <span class="doc-footer-dot bg-red"></span>
                     </div>
                 </div>
                 <div class="template-meta">
-                    <span class="template-name">RIV Form</span>
+                    <span class="template-name">PGH RIV Form</span>
                     <span class="template-credit">by rpscruz</span>
                     <span class="template-badge badge-red">Form</span>
                 </div>
             </a>
 
-            <!-- 2. Surg Path (Blue) -->
-            <a href="https://rpscruz.github.io/pgh-surgical-pathology-form/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="blue">
+            <!-- 2. Surg Path (Green) -->
+            <a href="https://rpscruz.github.io/pgh-surgical-pathology-form/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="emerald">
                 <div class="doc-sheet" aria-hidden="true">
                     <div class="accent-dash-row">
-                        <div class="accent-dash bg-blue" style="width: 24px;"></div>
-                        <div class="accent-dash bg-blue-soft" style="width: 10px;"></div>
+                        <div class="accent-dash bg-emerald" style="width: 24px;"></div>
+                        <div class="accent-dash bg-emerald-soft" style="width: 10px;"></div>
                     </div>
-                    <div class="doc-title normal-case text-blue">Surg Path Form</div>
+                    <div class="doc-title normal-case text-emerald">Surg Path Form</div>
                     <div class="mini-site">
                         <iframe
                             src="https://rpscruz.github.io/pgh-surgical-pathology-form/"
@@ -521,24 +557,24 @@
                     </div>
                     <div class="doc-footer">
                         <span>surg-path-form/</span>
-                        <span class="doc-footer-dot bg-blue"></span>
+                        <span class="doc-footer-dot bg-emerald"></span>
                     </div>
                 </div>
                 <div class="template-meta">
                     <span class="template-name">Surg Path</span>
                     <span class="template-credit">by rpscruz</span>
-                    <span class="template-badge badge-blue">Form</span>
+                    <span class="template-badge badge-emerald">Form</span>
                 </div>
             </a>
 
-            <!-- 3. Labs Guide (Emerald/Mint) -->
-            <a href="https://rpscruz.github.io/top-guide/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="emerald">
+            <!-- 3. Labs Guide (Pink) -->
+            <a href="https://rpscruz.github.io/top-guide/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="pink">
                 <div class="doc-sheet" aria-hidden="true">
                     <div class="accent-dash-row">
-                        <div class="accent-dash bg-emerald" style="width: 16px;"></div>
-                        <div class="accent-dash bg-emerald-soft" style="width: 16px;"></div>
+                        <div class="accent-dash bg-pink" style="width: 16px;"></div>
+                        <div class="accent-dash bg-pink-soft" style="width: 16px;"></div>
                     </div>
-                    <div class="doc-title normal-case">Labs Guide</div>
+                    <div class="doc-title normal-case text-pink">Labs Guide</div>
                     <div class="mini-site">
                         <iframe
                             src="https://rpscruz.github.io/top-guide/"
@@ -551,24 +587,54 @@
                     </div>
                     <div class="doc-footer">
                         <span>top-guide/</span>
-                        <span class="doc-footer-dot bg-emerald"></span>
+                        <span class="doc-footer-dot bg-pink"></span>
                     </div>
                 </div>
                 <div class="template-meta">
                     <span class="template-name">Labs Guide</span>
                     <span class="template-credit">by rpscruz</span>
-                    <span class="template-badge badge-emerald">Guide</span>
+                    <span class="template-badge badge-pink">Guide</span>
                 </div>
             </a>
 
-            <!-- 4. Labs AI Assistant (Purple) -->
+            <!-- 4. TB Referral Form (Blue) -->
+            <a href="https://rpscruz.github.io/pgh-tb-referral-form/" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="blue">
+                <div class="doc-sheet" aria-hidden="true">
+                    <div class="accent-dash-row">
+                        <div class="accent-dash bg-blue" style="width: 20px;"></div>
+                        <div class="accent-dash bg-blue-soft" style="width: 12px;"></div>
+                    </div>
+                    <div class="doc-title normal-case text-blue">TB Referral Form</div>
+                    <div class="mini-site">
+                        <iframe
+                            src="https://rpscruz.github.io/pgh-tb-referral-form/"
+                            title="TB Referral Form preview"
+                            class="mini-iframe"
+                            loading="lazy"
+                            tabindex="-1"
+                            sandbox="allow-scripts allow-same-origin">
+                        </iframe>
+                    </div>
+                    <div class="doc-footer">
+                        <span>tb-referral-form/</span>
+                        <span class="doc-footer-dot bg-blue"></span>
+                    </div>
+                </div>
+                <div class="template-meta">
+                    <span class="template-name">TB Referral Form</span>
+                    <span class="template-credit">by rpscruz</span>
+                    <span class="template-badge badge-blue">Form</span>
+                </div>
+            </a>
+
+            <!-- 5. Labs AI Assistant (Purple) -->
             <a href="https://labsgen.ai.studio" target="_blank" rel="noopener noreferrer" class="template-item" data-accent="violet">
                 <div class="doc-sheet" aria-hidden="true">
                     <div class="accent-dash-row">
-                        <div class="accent-dash bg-violet" style="width: 12px;"></div>
-                        <div class="accent-dash bg-violet-soft" style="width: 24px;"></div>
+                        <div class="accent-dash bg-violet" style="width: 14px;"></div>
+                        <div class="accent-dash bg-violet-soft" style="width: 14px;"></div>
                     </div>
-                    <div class="doc-title normal-case">Labs AI Assistant</div>
+                    <div class="doc-title normal-case text-violet">Labs AI Assistant</div>
                     <div class="mini-site">
                         <iframe
                             src="https://labsgen.ai.studio"
